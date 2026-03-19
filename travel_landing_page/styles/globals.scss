@@ -1,0 +1,57 @@
+@use 'variables' as var;
+@use 'mixins' as mix;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var.$font-family;
+  color: var.$text-body;
+  background-color: var.$white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var.$font-family-volkhov;
+  color: var.$text-heading;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var.$font-family;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  @include mix.container;
+}

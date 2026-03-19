@@ -1,0 +1,23 @@
+$primary-theme:      #DF6951;
+$secondary-theme:    #F1A501;
+$text-heading:       #181E4B;
+$text-body:          #5E6282;
+$bg-light:           #FFF1DA;
+$white:              #FFFFFF;
+
+$font-family:        'Poppins', var(--font-poppins), sans-serif;
+$font-family-volkhov: 'Volkhov', var(--font-volkhov), serif;
+
+$bp-mobile:          480px;
+$bp-tablet:          768px;
+$bp-desktop:         1024px;
+$bp-large:           1440px;
+$bp-ultrawide:       1920px;
+
+$max-container-width: 1680px;
+
+$z-negative:   -1;
+$z-normal:      1;
+$z-floating:   10;
+$z-dropdown:  100;
+$z-modal:    1000;

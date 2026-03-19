@@ -1,0 +1,126 @@
+@use '../../styles/variables' as var;
+@use '../../styles/mixins' as mix;
+
+.destinations {
+  padding: 50px 0 100px;
+  text-align: center;
+
+  @include mix.ultrawide {
+    padding: 80px 0 140px;
+  }
+
+  &__subtitle {
+    font-family: var.$font-family;
+    font-size: 16px;
+    font-weight: 600;
+    color: var.$text-body;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+
+    @include mix.tablet {
+      font-size: 18px;
+    }
+  }
+
+  &__title {
+    font-family: var.$font-family-volkhov;
+    font-size: 30px;
+    color: var.$text-heading;
+    margin-bottom: 40px;
+
+    @include mix.tablet {
+      font-size: 40px;
+      margin-bottom: 60px;
+    }
+
+    @include mix.large {
+      font-size: 50px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @include mix.tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    @include mix.desktop {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+  }
+
+  &__card {
+    border-radius: 24px;
+    background: var.$white;
+    overflow: hidden;
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease;
+    text-align: left;
+
+    &:hover {
+      transform: translateY(-15px);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+
+    @include mix.tablet {
+      height: 300px;
+    }
+
+    @include mix.large {
+      height: 327px;
+    }
+  }
+
+  &__content {
+    padding: 20px;
+
+    @include mix.tablet {
+      padding: 27px 25px;
+    }
+  }
+
+  &__row {
+    @include mix.flex-between;
+    margin-bottom: 20px;
+    color: var.$text-body;
+    font-size: 16px;
+    font-weight: 500;
+
+    @include mix.tablet {
+      font-size: 18px;
+    }
+  }
+
+  &__name {
+    color: var.$text-body;
+  }
+
+  &__price {
+    color: var.$text-body;
+  }
+
+  &__duration {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var.$text-body;
+    font-size: 15px;
+    font-weight: 500;
+
+    @include mix.tablet {
+      font-size: 16px;
+      gap: 15px;
+    }
+  }
+}

@@ -1,0 +1,202 @@
+@use '../../styles/variables' as var;
+@use '../../styles/mixins' as mix;
+
+.testimonials {
+  padding: 100px 0;
+  overflow: hidden;
+
+  &__container {
+    @include mix.flex-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 60px;
+
+    @include mix.tablet {
+        flex-wrap: nowrap;
+    }
+  }
+
+  &__left {
+    flex: 1;
+    min-width: 320px;
+  }
+
+  &__right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    justify-content: flex-end;
+  }
+
+  &__subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: var.$text-body;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: var.$font-family; // Poppins
+  }
+
+  &__title {
+    font-family: var.$font-family-volkhov;
+    font-size: 36px;
+    color: var.$text-heading;
+    line-height: 1.2;
+    margin-bottom: 60px;
+    text-transform: capitalize;
+
+    @include mix.tablet {
+      font-size: 50px;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    gap: 15px;
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E5E5E5;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    
+    &--active {
+      background: #39425D; // Dark gray/blue for active
+    }
+  }
+
+  // Cards Area
+  &__cardsContainer {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    min-height: 250px;
+  }
+
+  &__card {
+    background: var.$white;
+    padding: 34px 34px 34px 34px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    
+    &--fg {
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 100px 80px rgba(0, 0, 0, 0.02), 0 64.8px 46.8px rgba(0, 0, 0, 0.015), 0 38.5px 25.5px rgba(0, 0, 0, 0.012), 0 20px 13px rgba(0, 0, 0, 0.01);
+    }
+
+    &--bg {
+      position: absolute;
+      top: 50px;
+      right: -40px;
+      z-index: 1;
+      border: 2px solid #F7F7F7;
+      box-shadow: none;
+      opacity: 0; // Fade animation handled below
+    }
+  }
+
+  // Overlapping Image
+  &__avatar {
+    position: absolute;
+    top: -34px;
+    left: -34px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+  &__quote {
+    color: var.$text-body;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 30px;
+    font-family: var.$font-family;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__author {
+    color: var.$text-body;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+
+  &__location {
+    color: var.$text-body;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  // Navigation Arrows
+  &__arrows {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    
+    // Hide arrows on standard mobile simply by design
+    @media (max-width: 768px) {
+       display: none;
+    }
+  }
+
+  &__arrow {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.2s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+    
+    // Previous Arrow is facing up
+    // Next arrow is facing down
+  }
+
+  // Quick enter animations triggered by React Component key swap natively
+  .slideAnim {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+
+  .fadeAnim {
+    animation: fadeInBg 0.5s ease-out forwards;
+    animation-delay: 0.1s; // Slight offset so it tracks the foreground naturally
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInBg {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      // Depending on exact overlapping design.
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

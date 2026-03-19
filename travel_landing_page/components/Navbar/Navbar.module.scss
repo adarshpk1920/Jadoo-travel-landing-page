@@ -1,0 +1,189 @@
+@use '../../styles/variables' as var;
+@use '../../styles/mixins' as mix;
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 28px 0;
+  z-index: var.$z-floating;
+
+  @include mix.tablet {
+    padding: 36px 0;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+  }
+
+  &__logoLink {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  &__logoText {
+    font-family: var.$font-family;
+    font-size: 34px;
+    font-weight: 700;
+    color: var.$text-heading;
+    letter-spacing: -2px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+
+    @include mix.tablet {
+      font-size: 40px;
+    }
+  }
+
+  &__logoO {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 0.55em;
+      height: 0.55em;
+      background: var.$secondary-theme;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      z-index: -1;
+    }
+  }
+
+  &__menu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    @include mix.tablet {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+  }
+
+  &__link {
+    font-family: var.$font-family;
+    color: var.$text-heading;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    position: relative;
+
+    @include mix.tablet {
+      font-size: 17px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var.$primary-theme;
+      transition: width 0.3s ease;
+    }
+
+    &:hover {
+      color: var.$primary-theme;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  &__actions {
+    display: none;
+
+    @include mix.tablet {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
+  &__btn {
+    font-family: var.$font-family;
+    font-weight: 500;
+    font-size: 16px;
+    color: var.$text-heading;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    @include mix.tablet {
+      font-size: 17px;
+    }
+
+    &:hover {
+      color: var.$primary-theme;
+    }
+
+    &--outline {
+      border: 1.5px solid var.$text-heading;
+
+      &:hover {
+        background: var.$text-heading;
+        color: var.$white;
+        border-color: var.$text-heading;
+      }
+    }
+  }
+
+  &__lang {
+    font-family: var.$font-family;
+    font-size: 15px;
+    font-weight: 500;
+    color: var.$text-heading;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: var.$text-heading;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    @include mix.tablet {
+      display: none;
+    }
+  }
+}

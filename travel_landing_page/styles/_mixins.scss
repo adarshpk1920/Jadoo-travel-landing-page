@@ -1,0 +1,71 @@
+@use 'variables' as var;
+
+@mixin mobile {
+  @media (max-width: #{var.$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{var.$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{var.$bp-desktop}) {
+    @content;
+  }
+}
+
+@mixin large {
+  @media (min-width: #{var.$bp-large}) {
+    @content;
+  }
+}
+
+@mixin ultrawide {
+  @media (min-width: #{var.$bp-ultrawide}) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: var.$max-container-width;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  @include tablet {
+    padding: 0 40px;
+  }
+
+  @include desktop {
+    padding: 0 60px;
+  }
+
+  @include large {
+    padding: 0 120px;
+  }
+
+  @include ultrawide {
+    padding: 0 160px;
+  }
+}
